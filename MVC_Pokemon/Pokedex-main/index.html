@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-purple-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex justify-between items-center">
+                <h1 class="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                    Pokédex
+                </h1>
+                <!-- Language Selector -->
+                <div class="flex gap-2">
+                    <button id="langFr" class="px-4 py-2 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition-all">
+                        🇫🇷 FR
+                    </button>
+                    <button id="langEn" class="px-4 py-2 rounded-lg bg-gray-200 text-gray-700 font-medium hover:bg-gray-300 transition-all">
+                        🇬🇧 EN
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Search Bar -->
+        <div class="mb-8 max-w-2xl mx-auto">
+            <div class="relative">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Rechercher un Pokémon..."
+                    class="w-full px-6 py-4 rounded-full shadow-lg border-2 border-gray-200 focus:border-blue-500 focus:outline-none transition-all"
+                />
+                <svg class="absolute right-6 top-1/2 transform -translate-y-1/2 w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Generation Filters -->
+        <div class="mb-6">
+            <h2 class="text-center text-gray-700 font-semibold mb-4" id="generationTitle">Générations</h2>
+            <div class="flex flex-wrap gap-3 justify-center" id="generationFilters">
+                <button data-gen="all" class="gen-btn px-6 py-2 rounded-full bg-blue-600 text-white font-medium shadow-md hover:bg-blue-700 transition-all">
+                    <span data-i18n="all">Tous</span>
+                </button>
+                <button data-gen="1" class="gen-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium shadow-md hover:bg-gray-300 transition-all">
+                    Gen I
+                </button>
+                <button data-gen="2" class="gen-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium shadow-md hover:bg-gray-300 transition-all">
+                    Gen II
+                </button>
+                <button data-gen="3" class="gen-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium shadow-md hover:bg-gray-300 transition-all">
+                    Gen III
+                </button>
+                <button data-gen="4" class="gen-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium shadow-md hover:bg-gray-300 transition-all">
+                    Gen IV
+                </button>
+                <button data-gen="5" class="gen-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium shadow-md hover:bg-gray-300 transition-all">
+                    Gen V
+                </button>
+                <button data-gen="6" class="gen-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium shadow-md hover:bg-gray-300 transition-all">
+                    Gen VI
+                </button>
+                <button data-gen="7" class="gen-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium shadow-md hover:bg-gray-300 transition-all">
+                    Gen VII
+                </button>
+                <button data-gen="8" class="gen-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium shadow-md hover:bg-gray-300 transition-all">
+                    Gen VIII
+                </button>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mb-8 flex flex-wrap gap-4 justify-center">
+            <button id="loadMoreBtn" class="px-6 py-2 rounded-full bg-purple-600 text-white font-medium shadow-md hover:bg-purple-700 transition-all">
+                <span data-i18n="loadMore">Charger plus</span>
+            </button>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="hidden text-center py-12">
+            <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent"></div>
+            <p class="mt-4 text-gray-600">Chargement des Pokémon...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error" class="hidden bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded-lg max-w-2xl mx-auto mb-8"></div>
+
+        <!-- Pokemon Grid -->
+        <div id="pokemonGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+            <!-- Pokemon cards will be injected here -->
+        </div>
+    </main>
+
+    <!-- Modal for Pokemon Details -->
+    <div id="pokemonModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div id="modalContent">
+                <!-- Modal content will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+Fichier	Rôle
+
+app.js ------------------------------------------------------------	Initialise l’app (View principale)
+controller.js -----------------------------------------------------	Coordonne entre le modèle et l’affichage
+model.js ----------------------------------------------------------	Fait appel aux données via service.js
+service.js --------------------------------------------------------	Contient la logique d’appel API (dépendances externes)
+component.js ------------------------------------------------------	Génère et injecte le DOM pour les films
+
+
+
+
+
+🔍 Que fait controller.js ?
+
+Il coordonne les actions :
+
+Appelle le model pour obtenir les données.
+
+Appelle le component pour afficher les données.
+
+🎯 Sa mission :
+
+Il relie les composants entre eux.
+
+Il connaît les règles de l’application (ex : quand on charge, on affiche les films).
+
+Il ne fait pas de logique d’API, ni de DOM direct.
+
+🧠 C’est comme le cerveau de l’opération. Il ne fait pas, il délègue.
+
+
+
+app.js
+  ↓
+controller.js
+  ↓         ↘
+model.js    component.js
+  ↓
+service.js
+
+
+
+
+🧩 Exemple pas-à-pas : quand tu ouvres la page
+
+app.js → détecte que le DOM est prêt
+
+Appelle MovieController.init()
+
+Le controller.js demande au model.js : "donne-moi les films"
+
+Le model.js demande au service.js d'appeler l'API
+
+Une fois les films reçus, controller.js appelle component.js pour les afficher
+
+
+
+MVC te permet de :
+
+Travailler modulaire : chaque fichier a une responsabilité
+
+Réutiliser : un même modèle peut être utilisé ailleurs
+
+Tester plus facilement (ex. tester le modèle sans le DOM)

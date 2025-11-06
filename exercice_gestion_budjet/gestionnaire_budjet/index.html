@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Budget Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Gestionnaire de Budget</h1>
+
+    <div class="buttons">
+      <button onclick="openForm('revenu')">➕ Ajouter un Revenu</button>
+      <button onclick="openForm('depense')">➖ Ajouter une Dépense</button>
+    </div>
+
+    <div class="stats">
+      <div><strong>Budget Total:</strong> <span id="budgetTotal">0 €</span></div>
+      <div><strong>Revenu Mensuel:</strong> <span id="revenuMensuel">0 €</span></div>
+      <div><strong>Dépenses Mensuelles:</strong> <span id="depensesMensuelles">0 €</span></div>
+    </div>
+
+    <canvas id="budgetChart" width="120" height="120"></canvas>
+
+    <h2>Liste des Dépenses et Revenus</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Montant</th>
+          <th>Catégorie</th>
+          <th>Description</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="transactionList"></tbody>
+    </table>
+  </div>
+
+  <!-- Formulaire -->
+  <div id="formModal" class="modal">
+    <div class="modal-content">
+      <h3 id="formTitle">Ajouter</h3>
+      <form id="transactionForm">
+        <input type="text" id="description" placeholder="Description" required>
+        <input type="text" id="categorie" placeholder="Catégorie" required>
+        <input type="number" id="montant" placeholder="Montant" required>
+        <button type="submit">Ajouter</button>
+        <button type="button" onclick="closeForm()">Annuler</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #111;
+  color: #fff;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 10px;
+}
+
+
+.movie-card {
+  background-color: #222;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%; /* pour que toutes les cartes prennent la même hauteur auto via la grille */
+  padding-bottom: 10px;
+}
+
+
+.movie-card:hover {
+  transform: scale(1.05);
+}
+
+.movie-card img {
+  width: 100%;
+  display: block;
+}
+
+.movie-title {
+  padding: 10px;
+  font-size: 16px;
+  /* min-height: 48px; 👈 force la même hauteur pour tous les titres */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+
+
+
+
+
+
+
+
+.favorite-btn {
+  background-color: #444;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  font-size: 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  width: 100%;             /* occupe toute la largeur de la carte */
+  display: flex;
+  justify-content: center; /* centre l’emoji à l’horizontale */
+  align-items: center;     /* centre verticalement si un jour tu ajoutes du texte */
+  transition: background-color 0.2s ease;
+}
+
+.favorite-btn:hover {
+  background-color: #666;
+}
+
+
+
+
+.favorites-list {
+  display: flex;
+  flex-wrap: wrap; /* permet le retour à la ligne si trop de favoris */
+  gap: 16px; /* espace entre les cartes */
+  margin-top: 16px;
+  padding: 10px;
+}
+
+.favorite-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 150px;
+  padding: 10px;
+  background-color: #c0c0c0;
+  color: black;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.favorite-card img {
+  width: 100%;
+  border-radius: 4px;
+}
+
+
+h2 {
+  text-align: center;
+  margin-bottom: 60px;
+  margin-top: 60px;
+}

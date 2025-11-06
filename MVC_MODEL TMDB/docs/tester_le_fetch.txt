@@ -1,0 +1,27 @@
+// https://www.themoviedb.org/settings/api
+// https://developer.themoviedb.org/reference/getting-started
+// first i generate mi api key, then i put it into the credential, i get the code beneath ^^
+
+
+
+// fonction de test console pour voir si l'envoie de la requete get de l'api à bien accédé au serveur
+
+function testerTMDbAuth() {
+  const url = 'https://api.themoviedb.org/3/authentication';
+  const options = {
+    method: 'GET',
+    headers: {
+      accept: 'application/json',
+      Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI2NjgzZTVlMjJlZjdmZDBkNjgyZDkyYzBlODdlNzU2NiIsIm5iZiI6MTczOTI2OTM1NS4wMTIsInN1YiI6IjY3YWIyNGViNmViMzZkMGRhZDliYTE2MSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.DRWmN0zqA1fHbiOipui77HSq0cSIez0Mbu6deyjVK40'
+    }
+  };
+
+  fetch(url, options)
+    .then(response => response.json())
+    .then(data => console.log('Réponse TMDb:', data))
+    .catch(error => console.error('Erreur TMDb:', error));
+}
+
+// Appelle la fonction dans la console comme ceci :
+testerTMDbAuth();
+console.log(testerTMDbAuth)

@@ -1,0 +1,6 @@
+Faire un petit gestionnaire de budget:
+
+Liste des dépense et revenue,
+Calcule de solde sur une année,
+Petite connexion,
+Tout en localStorage
